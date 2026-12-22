@@ -30,3 +30,29 @@
 3. **Invoice Chaser** — polite persistent follow-up until paid.
 4. **Ad Leak Detector** — finds ad spend with no revenue.
 5. **Save Agent** — detects refund/churn risk and sends a save offer.
+
+## The product (backend + app) — run it
+
+Zero-dependency Node 18+ product, not just a landing page:
+
+```bash
+npm start        # website http://localhost:3000 · product app http://localhost:3000/app
+npm test         # end-to-end customer-flow test (signup→webhook→agent→recovered KPI)
+```
+
+- `server.js` + `src/app.js` — REST API, static site, webhooks
+  (`POST /api/webhooks/lead|checkout|invoice|save|ads`, header `x-revyntra-key`)
+- `src/auth.js` — secure signup/login (scrypt password hashing, signed sessions)
+- `src/agents.js` — the 5 recovery agents: message drafting, follow-up
+  sequences, SLA + priority scoring
+- `src/connectors.js` — WhatsApp (Meta Cloud API live mode), CRM, invoicing,
+  website/checkout, ads; demo mode sends to Outbox only, CSV import included
+- `public/app.html` — customer product UI: login → connect → pipeline →
+  agent outbox → Money Recovered KPI (see `CUSTOMER-FLOW.md`)
+- Data: `data/db.json` (gitignored, created on first run). Set
+  `SESSION_SECRET` in production (`.env.example`).
+
+Demo login: use "One-click demo workspace" in `/app`
+(demo@revyntra.co.in). Sample data and demo connectors are labelled;
+live customer messaging requires the client's own channel credentials
+entered during onboarding.

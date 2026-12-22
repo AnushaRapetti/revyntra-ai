@@ -1,0 +1,1 @@
+{"description":"Revyntra AI — Revenue Recovery OS. AI agents recover leaked revenue from leads, checkout, invoices, churn risk and ad waste.","engines":{"node":">=18"},"main":"server.js","name":"revyntra-ai","private":true,"scripts":{"start":"node server.js","test":"node test/smoke.js"},"version":"1.0.0"}
