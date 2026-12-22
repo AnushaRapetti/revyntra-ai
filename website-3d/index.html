@@ -92,8 +92,22 @@ summary{font-weight:800;cursor:pointer;font-size:17px}details p{color:var(--mut)
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);position:relative;z-index:2}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:29px;background:#22c55e;box-shadow:0 14px 38px rgba(34,197,94,.5);animation:floaty 3.6s ease-in-out infinite}
-@media(max-width:900px){.hero,.demo{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr 1fr}.links{display:none}.f2{left:0}}
-@media(max-width:560px){.grid,.steps,.stats{grid-template-columns:1fr}.hero{padding-top:48px}}
+@media(max-width:900px){.hero,.demo{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr 1fr}.links{display:none}.float,.orbit{display:none}.phone{transform:none}.stage{transform:none!important;margin-top:8px}.hero{gap:34px}}
+@media(max-width:640px){
+ .wrap{padding:0 18px}nav{padding:10px 0;gap:10px}.logo{font-size:18px;gap:8px;white-space:nowrap}.mark{width:34px;height:34px;border-radius:10px}
+ nav .btn{padding:9px 14px;font-size:13.5px;white-space:nowrap;line-height:1.25;text-align:center}
+ .hero{padding:38px 0 44px;gap:30px}.pill{font-size:12.5px;line-height:1.4}
+ h1{font-size:39px;letter-spacing:-1px;margin:16px 0 14px}.lead{font-size:16.5px}
+ .cta{flex-direction:column;gap:11px;margin-top:24px}.cta .btn{text-align:center;padding:14px 18px}
+ .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}.stat{padding:14px}.stat b{font-size:23px}
+ .phone{padding:20px 18px;border-radius:26px}.phone h3{font-size:12.5px;letter-spacing:.4px;line-height:1.7}.big{font-size:38px}
+ .bars{height:84px;gap:6px;margin:14px 0}.row{padding:11px 12px;font-size:14px;gap:10px}.row span:first-child{min-width:0}.tag{flex:none}
+ .grid,.steps{grid-template-columns:1fr}section{padding:54px 0}.card,.panel,.step{padding:22px}
+ .price.hot{transform:none}.badge{right:16px}.demoBtns button{padding:14px}.demoBtns button:hover{transform:none}
+ .chat{min-height:0}.bubble{max-width:92%;font-size:15px}.calcOut{font-size:32px}
+ .final{padding:42px 20px;border-radius:26px}.wa{width:54px;height:54px;font-size:25px;right:16px;bottom:16px}
+ .glow{width:340px;height:340px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -213,7 +227,7 @@ if(d<125){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.strokeStyle=`r
 requestAnimationFrame(loop)})();
 /* 3D tilt */
 function tilt(el,max=10){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg) translateY(-4px)`});el.addEventListener('pointerleave',()=>el.style.transform='')}
-tilt($('#stage'),13);
+if(matchMedia('(hover:hover) and (min-width:901px)').matches)tilt($('#stage'),13);
 /* content */
 const svc=[["💬","WhatsApp Automation","Automate customer conversations on WhatsApp with instant replies, lead qualification, appointment booking, reminders, follow-ups, and broadcast campaigns."],
 ["🤖","AI Chatbots","Deploy intelligent chatbots on your website, Instagram, and WhatsApp to answer questions, capture leads, recommend services, and support customers 24/7."],
@@ -226,7 +240,7 @@ const why=[["⚡","Faster responses","Respond to every lead in seconds, even out
 ["📈","More bookings and sales","Follow up consistently and convert more enquiries into customers."],["🎯","Built around your process","Every system is customised to your services, tone, and workflow."],
 ["🚀","Quick deployment","Most automation systems are designed, tested, and launched within 14 days."],["🛟","Ongoing support","We monitor, improve, and expand your automation as your business grows."]];
 $('#why').innerHTML=why.map(s=>`<div class="card tilt"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-$$('.tilt').forEach(el=>tilt(el,9));
+if(matchMedia('(hover:hover) and (min-width:901px)').matches)$$('.tilt').forEach(el=>tilt(el,9));
 const words=["WhatsApp Automation","AI Chatbots","Voice Agents","AI Receptionist","Workflow Automation","Custom AI Agents","Clinics","Salons","Restaurants","Real Estate","Coaches","E-commerce"];
 $('#track').innerHTML=(words.concat(words)).map(w=>`<span>✦ ${w}</span>`).join('');
 const faqs=[["What does Revyntra AI do?","We build AI automation systems including WhatsApp automation, chatbots, voice agents, AI receptionists, workflow automation, and custom AI agents for growing businesses."],
