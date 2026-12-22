@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- revyntra-build: 2026-12-22-mobile-v3-no-floats -->
+<!-- revyntra-build: 2026-12-22-mobile-v4-smooth -->
 <title>Revyntra AI — Revenue Recovery OS for Global Businesses</title>
 <meta name="description" content="Revyntra AI builds WhatsApp automation, AI chatbots, AI voice agents, AI receptionists, workflow automation and custom AI agents for growing businesses in India.">
 <meta name="robots" content="index,follow">
@@ -109,6 +109,22 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);position
  .final{padding:42px 20px;border-radius:26px}.wa{width:54px;height:54px;font-size:25px;right:16px;bottom:16px}
  .glow{width:340px;height:340px}
 }
+
+/* mobile animation v3: smooth, no tilt/jitter/overlap */
+@media(max-width:900px){
+ .glow{animation:none}.mark{animation:none}.grad{animation:none}
+ .stage{transition:none;transform:none!important}.phone{transform:none;backdrop-filter:none}
+ .card{will-change:auto;transform:none!important;transition:border-color .25s}.ic{transform:none}
+ .btn:hover{transform:none}.demoBtns button:hover{transform:none}
+ .bar{animation:growMobile 3.2s ease-in-out infinite alternate;will-change:transform}
+ .row{animation:rowIn .55s ease-out both}.row:nth-of-type(2){animation-delay:.12s}.row:nth-of-type(3){animation-delay:.24s}.row:nth-of-type(4){animation-delay:.36s}
+ .reveal{transform:translateY(14px);transition:opacity .55s ease-out,transform .55s ease-out}
+ .track{animation-duration:38s}.wa{animation:waFloat 4s ease-in-out infinite}
+ header{backdrop-filter:none;background:rgba(5,8,22,.94)}
+}
+@keyframes growMobile{from{transform:scaleY(.86)}to{transform:scaleY(1)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes waFloat{50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -215,15 +231,15 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);position
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* particle network */
-const cv=$('#bg'),cx=cv.getContext('2d');let W,H,pts=[],mx=-999,my=-999;
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*2+0.6}))}
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;const cv=$('#bg'),cx=cv.getContext('2d');let W,H,pts=[],mx=-999,my=-999;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:REDUCED?0:Math.min(W<700?26:90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*2+0.6}))}
 size();addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-(function loop(){cx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+(function loop(){if(!REDUCED&&!document.hidden){cx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
 const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130){p.x+=dx/d*1.4;p.y+=dy/d*1.4}
 cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle='rgba(167,139,255,.8)';cx.fill()}
 for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
 if(d<125){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.strokeStyle=`rgba(124,92,255,${(1-d/125)*.32})`;cx.stroke()}}
-requestAnimationFrame(loop)})();
+}requestAnimationFrame(loop)})();
 /* 3D tilt */
 function tilt(el,max=10){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg) translateY(-4px)`});el.addEventListener('pointerleave',()=>el.style.transform='')}
 if(matchMedia('(hover:hover) and (min-width:901px)').matches)tilt($('#stage'),13);
@@ -252,8 +268,8 @@ $('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}<
 /* counters + reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
-$$('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suffix;let n=0;const t=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(t)}el.textContent=n+suf},40)});
-let money=0;const mt=setInterval(()=>{money+=1730;if(money>=104200){money=104200;clearInterval(mt)}$('#money').textContent=money.toLocaleString('en-IN')},45);
+$$('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suffix;if(REDUCED){el.textContent=end+suf;return}let n=0;const t=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(t)}el.textContent=n+suf},40)});
+let money=0;if(REDUCED)$('#money').textContent=(104200).toLocaleString('en-IN');const mt=REDUCED?0:setInterval(()=>{money+=1730;if(money>=104200){money=104200;clearInterval(mt)}$('#money').textContent=money.toLocaleString('en-IN')},45);
 /* live demo chat */
 const scenes=[
 [["them","Hi, I saw your ad. What are your prices? 🙏"],["us","Hello! Thanks for reaching out 😊 Plans start at $199/month after a free Revenue Leak Audit. May I know what business you run, so I suggest the right plan?"],["them","I run a dental clinic in Hyderabad"],["us","Perfect — clinics usually start with WhatsApp booking + reminders. Shall I book a free 15-min consultation tomorrow at 11 AM?"],["them","Yes please"],["sys","✅ Lead qualified · Consultation booked · CRM updated · Reminder scheduled"]],
