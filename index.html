@@ -1,364 +1,232 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
-<link rel="icon" href="data:,"/>
-<title>Revyntra AI — Turn enquiries into revenue</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Revyntra AI — Revenue Recovery OS | Recover Every Dollar</title>
+<meta name="description" content="Revyntra AI finds and recovers revenue businesses lose from slow lead replies, abandoned checkout, unpaid invoices, refund risk and wasted ad spend. Free Revenue Leak Audit and live demo dashboard."/>
 <style>
-:root{--bg:#f4f6f1;--panel:#ffffff;--ink:#101812;--muted:#5b6a5e;--line:#dde5da;--brand:#0c3b2e;--brand2:#14532d;--lime:#c6f16d;--lime2:#9be15d;--gold:#e9b44c;--soft:#eaf2e4;--shadow:0 24px 60px rgba(16,40,28,.14);--radius:22px}
-@media(prefers-color-scheme:dark){:root{--bg:#0b120e;--panel:#131c16;--ink:#eef5ec;--muted:#a7b8aa;--line:#26362b;--brand:#c6f16d;--brand2:#c6f16d;--soft:#18251c;--shadow:0 24px 60px rgba(0,0,0,.45)}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px;letter-spacing:-.03em}
-.mark{width:40px;height:40px;border-radius:12px;background:var(--brand);color:var(--lime);display:grid;place-items:center;font-family:Fraunces,serif;font-size:24px}
-@media(prefers-color-scheme:dark){.mark{color:#0c3b2e}}
-.links{display:flex;gap:22px;font-weight:600;color:var(--muted);font-size:15px}
-.links a{padding:8px 2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 20px;border-radius:999px;border:1px solid transparent;font-weight:800}
-.btn.primary{background:var(--brand);color:#fff}
-@media(prefers-color-scheme:dark){.btn.primary{color:#0c3b2e}}
-.btn.lime{background:var(--lime);color:#123524}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.hero{padding:64px 0 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
-.pill{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);padding:8px 13px;border-radius:999px;font-weight:700;font-size:13px}
-.dot{width:8px;height:8px;border-radius:50%;background:#4caf50}
-h1{font-family:Fraunces,serif;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.035em;margin:20px 0 18px}
-h1 em{font-style:normal;color:var(--brand2);background:linear-gradient(transparent 62%,var(--lime) 62%)}
-.lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:620px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
-.micro{color:var(--muted);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:3px}
-/* dashboard */
-.dash{background:#0d1f18;color:#eaf5ec;border-radius:26px;padding:18px;box-shadow:var(--shadow);border:1px solid #214434}
-.dashTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 4px 14px}
-.dashTop b{font-size:17px}.badge{background:#1d3a2c;color:var(--lime);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{min-height:40px;padding:9px 14px;border-radius:999px;border:1px solid #2a4a39;background:transparent;color:#cfe3d2;font-weight:700}
-.tab.active{background:var(--lime);color:#123524;border-color:var(--lime)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kpi{background:#142a20;border:1px solid #234434;border-radius:16px;padding:15px}
-.kpi span{color:#9fc0aa;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.kpi b{display:block;font-size:26px;margin:6px 0 2px}.kpi small{color:var(--lime);font-weight:700}
-.chart{background:#142a20;border:1px solid #234434;border-radius:16px;padding:16px;margin-top:10px}
-.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:14px}
-.bar{flex:1;background:linear-gradient(180deg,var(--lime),#5da85f);border-radius:8px 8px 3px 3px;min-height:12px}
-.rows{margin-top:10px;display:grid;gap:8px}
-.row{display:flex;justify-content:space-between;gap:12px;background:#142a20;border:1px solid #234434;border-radius:13px;padding:12px 14px;font-size:14px}
-.row span{color:#a9c4b1}.row b{white-space:nowrap}
-section{padding:64px 0}
-.eyebrow{font-weight:800;color:var(--brand2);text-transform:uppercase;letter-spacing:.12em;font-size:12px}
-h2{font-family:Fraunces,serif;font-size:clamp(32px,4.5vw,50px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 14px}
-.sub{color:var(--muted);font-size:17px;line-height:1.65;max-width:720px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.icon{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
-.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0;color:var(--muted);line-height:1.6}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
-.step{padding:22px;border-top:3px solid var(--lime2);background:var(--panel);border-radius:0 0 18px 18px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.step b{font-size:32px;font-family:Fraunces,serif;color:var(--brand2)}
-.step h3{margin:8px 0}.step p{color:var(--muted);line-height:1.55;margin:0}
-/* pricing */
-.toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:20px}
-.toggle button{min-height:40px;border:0;background:transparent;padding:9px 18px;border-radius:999px;font-weight:800;color:var(--muted)}
-.toggle button.active{background:var(--brand);color:#fff}
-@media(prefers-color-scheme:dark){.toggle button.active{color:#0c3b2e}}
-.price{font-size:42px;font-weight:800;letter-spacing:-.04em;margin:14px 0 2px}
-.price small{font-size:15px;color:var(--muted);letter-spacing:0}
-.card.pop{border:2px solid var(--brand2);position:relative}
-.popTag{position:absolute;top:-14px;left:22px;background:var(--lime);color:#123524;font-weight:800;font-size:12px;padding:6px 11px;border-radius:999px}
-ul{padding:0;margin:18px 0 22px;list-style:none;display:grid;gap:10px;color:var(--muted)}
-li:before{content:"✓ ";color:var(--brand2);font-weight:900}
-.card .btn{width:100%}
-/* calculator + launch */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;align-items:start}
-label{font-weight:700;display:block;margin:18px 0 8px}
-input[type=range]{width:100%;accent-color:var(--brand2);min-height:36px}
-input[type=text],input[type=email],select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--panel);color:var(--ink)}
-.result{background:#0d1f18;color:#eaf5ec;border-radius:18px;padding:20px;margin-top:20px}
-.result b{font-size:34px;color:var(--lime);display:block}
-.copybox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted);line-height:1.55;font-size:14px;margin:10px 0}
-.smallbtn{min-height:40px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800}
-.check{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.check:last-child{border:0}.check b{display:block}.check span{color:var(--muted);font-size:14px;line-height:1.5}
-.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800}
-details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:10px}
-summary{font-weight:800;cursor:pointer;padding:6px 0}
-details p{color:var(--muted);line-height:1.65}
-.final{background:#0d1f18;color:#eef7ee;border-radius:28px;padding:44px;text-align:center}
-.final h2{color:#fff}.final p{color:#b9d2bf;line-height:1.65;max-width:640px;margin:0 auto 24px}
-footer{padding:34px 0 46px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-/* modal */
-.overlay{position:fixed;inset:0;background:rgba(5,15,10,.62);display:none;place-items:end center;z-index:50;padding:16px}
-.overlay.open{display:grid}
-.sheet{background:var(--panel);color:var(--ink);width:min(560px,100%);border-radius:24px;padding:26px;max-height:90vh;overflow:auto}
-.sheet h3{font-size:26px;margin:0 0 6px}
-.payrow{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
-.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
-.method{border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center;font-weight:800;background:var(--soft)}
-.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(90px);background:#0d1f18;color:#fff;padding:13px 18px;border-radius:999px;font-weight:700;z-index:60;transition:.3s;max-width:92vw;text-align:center}
-.toast.show{transform:translateX(-50%)}
-@media(max-width:860px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:38px}.grid3,.steps,.split{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}.final{padding:30px 22px}section{padding:46px 0}}
-@media(max-width:480px){.stats{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.kpi b{font-size:22px}.methods{grid-template-columns:1fr}.cta .btn{flex:1}}
-</style>
-</head>
-<body>
-<nav><div class="wrap navin">
-<a class="logo" href="#top"><span class="mark">R</span>Revyntra<span style="color:var(--brand2)"> AI</span></a>
-<div class="links"><a href="#product">Product</a><a href="#dashboard">Dashboard</a><a href="#pricing">Pricing</a><a href="#launch">Launch kit</a><a href="#faq">FAQ</a></div>
-<a class="btn primary" href="#pricing">See plans</a>
-</div></nav>
+:root{--bg:#07120d;--panel:#0d1f16;--panel2:#122a1e;--ink:#eef7ee;--mut:#a9bfae;--line:#214434;--lime:#c6f16d;--gold:#e9b44c;--red:#ff8a7a;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#17452e,transparent),var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:30;background:rgba(7,18,13,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:14px}.logo{font-weight:900;font-size:22px;letter-spacing:-.03em}.logo b{color:var(--lime)}
+.links{display:flex;gap:20px;color:var(--mut);font-weight:600;font-size:15px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);font-weight:800;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.primary{background:var(--lime);color:#0c2b1a;border-color:var(--lime)}.btn.gold{background:var(--gold);color:#2b1d05;border-color:var(--gold)}
+.hero{padding:70px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);padding:8px 13px;border-radius:999px;font-weight:700;font-size:13px;color:var(--lime)}
+h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.04em;margin:20px 0}h1 em{font-style:normal;color:var(--lime)}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;margin:0 0 12px}h3{margin:0 0 8px}
+.lead{font-size:19px;line-height:1.65;color:var(--mut)}.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}.micro{color:var(--mut);font-size:14px;line-height:1.6}
+section{padding:56px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}.card p{color:var(--mut);line-height:1.6}
+.icon{font-size:30px}.price{font-size:42px;font-weight:900}.price small{font-size:15px;color:var(--mut)}
+.card ul{color:var(--mut);line-height:1.9;padding-left:18px}.pop{outline:2px solid var(--lime)}
+.dash{background:#0a1a12;border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}.kpi b{font-size:26px;display:block}.kpi span{color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#08160f;color:var(--ink);margin:6px 0 14px;font:inherit}
+label{font-weight:700;font-size:14px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut)}
+.tag{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:800}
+.tag.rec{color:var(--lime)}.tag.risk{color:var(--gold)}.tag.lost{color:var(--red)}
+.small{padding:7px 12px;min-height:36px;font-size:13px}.bar{height:12px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--gold))}
+.notice{background:#1a2b12;border:1px solid #3a5a22;border-radius:14px;padding:14px 16px;color:#dff2c2;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);line-height:1.8}
+.hidden{display:none!important}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.links{display:none}}
+</style></head><body>
+<nav><div class="wrap nav"><a class="logo" href="#top">Revyntra<b> AI</b></a>
+<div class="links"><a href="#agents">Agents</a><a href="#dashboard">Dashboard</a><a href="#audit">Free Audit</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<a class="btn primary" href="#login">Login / Demo</a></div></nav>
 
-<main id="top" class="wrap">
-<header class="hero">
-<div>
-<span class="pill"><span class="dot"></span> revyntra.co.in · Built for Indian businesses</span>
-<h1>Turn enquiries into <em>revenue</em>, on autopilot.</h1>
-<p class="lead">Revyntra AI captures every lead, follows up on WhatsApp and email, creates ad-ready content, and shows you exactly what is making money — in one simple dashboard.</p>
-<div class="cta"><a class="btn lime" href="#pricing">See plans &amp; pricing →</a><a class="btn ghost" href="#dashboard">View dashboard preview</a></div>
-<p class="micro">No card needed to explore · UPI, cards &amp; netbanking once payment gateway is activated · Cancel anytime</p>
-<div class="stats">
-<div class="stat"><b>24×7</b><span>AI follow-up, even after shop hours</span></div>
-<div class="stat"><b>1 dashboard</b><span>Leads, campaigns, content &amp; payments</span></div>
-<div class="stat"><b>₹999/mo</b><span>Starting price for small businesses</span></div>
+<header class="wrap hero" id="top"><div>
+<span class="pill">● Revenue Recovery OS — now onboarding pilot clients</span>
+<h1>Your business is leaking money. <em>Recover every dollar.</em></h1>
+<p class="lead">Revyntra AI agents watch the five places revenue quietly dies — slow lead replies, abandoned checkout, unpaid invoices, unhappy customers and wasted ad spend — and act before the money is gone.</p>
+<div class="cta"><a class="btn primary" href="#audit">Get my free Revenue Leak Audit</a><a class="btn" href="#dashboard">▶ Open live demo dashboard</a></div>
+<p class="micro">No new CRM to learn. We connect to the tools you already use during onboarding. The demo uses sample data — your real numbers appear after your channels are connected.</p>
 </div>
-</div>
+<div class="dash"><div class="flex"><b>Money Recovered — Demo</b><span class="tag rec">SAMPLE DATA</span></div>
+<div class="kpis" style="margin-top:14px">
+<div class="kpi"><b id="heroRecovered">$0</b><span>Recovered this month (demo)</span></div>
+<div class="kpi"><b id="heroRisk">$0</b><span>Money at risk right now</span></div>
+<div class="kpi"><b>5</b><span>AI agents working 24/7</span></div>
+<div class="kpi"><b>5 min</b><span>Speed-to-lead target</span></div></div>
+<p class="micro" style="margin-top:14px">Try it: log in to the demo, add a leak, run AI Recovery, mark it recovered — the numbers move live.</p>
+<a class="btn gold" href="#login">Enter demo workspace →</a></div></header>
 
-<div class="dash" id="dashboard" aria-label="Revyntra dashboard preview">
-<div class="dashTop"><b>Revyntra Dashboard</b><span class="badge">PRODUCT PREVIEW</span></div>
-<div class="tabs" role="tablist">
-<button class="tab active" data-view="overview">Overview</button>
-<button class="tab" data-view="leads">Leads</button>
-<button class="tab" data-view="campaigns">Campaigns</button>
-<button class="tab" data-view="payments">Payments</button>
-</div>
-<div id="dashBody"></div>
-<p style="color:#8fb199;font-size:12px;margin:12px 4px 0">Illustrative preview data — your real numbers appear here after signup.</p>
-</div>
-</header>
-
-<section id="product">
-<span class="eyebrow">What Revyntra does</span>
-<h2>One AI workspace for growth,<br>not ten scattered tools.</h2>
-<p class="sub">Made for founders, clinics, coaches, stores, agencies and local services who get enquiries on Instagram, WhatsApp and Google — and lose sales when follow-up is slow.</p>
-<div class="grid3">
-<article class="card"><div class="icon">⚡</div><h3>Instant lead capture</h3><p>Every enquiry from ads, website and social lands in one inbox with source, budget and intent scored by AI.</p></article>
-<article class="card"><div class="icon">💬</div><h3>Smart follow-up</h3><p>Polite WhatsApp and email follow-ups in English, Hindi and regional languages — sent at the right time, automatically.</p></article>
-<article class="card"><div class="icon">🎨</div><h3>Ad &amp; content studio</h3><p>Reel scripts, ad copy, captions and offers generated for your product, ready for Instagram, Facebook and LinkedIn.</p></article>
-<article class="card"><div class="icon">📈</div><h3>Campaign clarity</h3><p>See spend, leads, cost per lead and sales per campaign. Kill weak ads early, scale what is working.</p></article>
-<article class="card"><div class="icon">🧾</div><h3>Payments &amp; subscriptions</h3><p>Collect UPI, card and netbanking payments with payment links, invoices and automatic renewal reminders.</p></article>
-<article class="card"><div class="icon">🤖</div><h3>AI sales assistant</h3><p>Answers common questions, shares pricing, books calls and hands hot leads to you — while you sleep.</p></article>
-</div>
-</section>
-
-<section>
-<span class="eyebrow">How it works</span><h2>Live in four simple steps.</h2>
-<div class="steps">
-<div class="step"><b>01</b><h3>Pick your plan</h3><p>Choose Starter, Growth or Scale and request your UPI / card payment link.</p></div>
-<div class="step"><b>02</b><h3>Connect channels</h3><p>Link WhatsApp, Instagram, Facebook and your website form.</p></div>
-<div class="step"><b>03</b><h3>AI starts working</h3><p>Leads are captured, scored and followed up automatically.</p></div>
-<div class="step"><b>04</b><h3>Watch revenue grow</h3><p>Track sales and ROI daily from your Revyntra dashboard.</p></div>
-</div>
-</section>
-
-<section id="pricing">
-<span class="eyebrow">Pricing</span><h2>Simple pricing in rupees.<br>No hidden charges.</h2>
-<p class="sub">Every plan includes the dashboard, AI follow-up and payment collection. Prices exclude GST where applicable.</p>
-<div class="toggle"><button id="monthlyBtn" class="active">Monthly</button><button id="yearlyBtn">Yearly · save 20%</button></div>
-<div class="grid3" id="plans"></div>
-<p class="micro" style="margin-top:16px">Payment gateway: pending activation. Once Razorpay KYC is complete, checkout will accept UPI, cards, netbanking &amp; wallets. Until then, subscribe buttons collect your plan request so your payment link can be sent as soon as it is live.</p>
-</section>
-
-<section>
-<span class="eyebrow">Revenue calculator</span><h2>What could faster follow-up earn you?</h2>
-<div class="split">
-<div class="card">
-<label>Enquiries you get every month: <span id="leadVal">200</span></label>
-<input type="range" id="leads" min="20" max="2000" step="10" value="200">
-<label>Average sale value (₹): <span id="ticketVal">2,500</span></label>
-<input type="range" id="ticket" min="299" max="50000" step="100" value="2500">
-<label>Current conversion rate: <span id="convVal">5%</span></label>
-<input type="range" id="conv" min="1" max="30" value="5">
-<div class="result"><span>Extra monthly revenue if AI follow-up lifts conversion by 40%</span><b id="roiOut">₹10,000</b><small id="roiNote"></small></div>
-</div>
-<div class="card">
-<h3 style="font-size:22px">Why speed wins sales</h3>
-<p>Most enquiries go cold within hours. Revyntra replies in seconds, reminds politely, answers price questions and keeps every lead warm until they buy or clearly say no.</p>
-<ul><li>Reply in under 1 minute, day or night</li><li>Automatic reminders before offers expire</li><li>Every conversation saved against the lead</li><li>Hot-lead alerts straight to your phone</li></ul>
-<a class="btn primary" href="#pricing">Start with Growth plan</a>
-</div>
-</div>
-</section>
-
-<section id="launch">
-<span class="eyebrow">Launch kit</span><h2>Social pages &amp; payments,<br>ready to switch on.</h2>
-<p class="sub">Copy-ready profiles for LinkedIn, Instagram and Facebook, plus the exact activation checklist. No extra spend beyond the domain already purchased.</p>
-<div class="split">
-<div class="card">
-<h3>Copy-ready page profiles</h3>
-<p><b>Instagram / Facebook bio</b></p>
-<div class="copybox" id="bioText">Revyntra AI 🚀 Turn enquiries into revenue. AI lead capture, WhatsApp follow-up, ads &amp; payments in one dashboard. Built for Indian businesses 🇮🇳 revyntra.co.in</div>
-<button class="smallbtn" data-copy="bioText">Copy bio</button>
-<p style="margin-top:20px"><b>LinkedIn headline</b></p>
-<div class="copybox" id="liText">Revyntra AI | AI growth workspace for Indian businesses — lead capture, smart follow-up, campaign analytics &amp; payments in one dashboard.</div>
-<button class="smallbtn" data-copy="liText">Copy headline</button>
-<p style="margin-top:20px"><b>First launch post</b></p>
-<div class="copybox" id="postText">We are live 🎉 Revyntra AI helps businesses reply to every enquiry in seconds, follow up automatically on WhatsApp, and track exactly which ads bring sales. Follow us for practical AI growth tips. #RevyntraAI #SmallBusinessIndia #AIGrowth</div>
-<button class="smallbtn" data-copy="postText">Copy launch post</button>
-</div>
-<div class="card">
-<h3>Activation checklist</h3>
-<div class="check"><span class="num">1</span><div><b>Domain — done</b><span>revyntra.co.in purchased. Point it to this website when hosting is connected.</span></div></div>
-<div class="check"><span class="num">2</span><div><b>Instagram &amp; Facebook Page</b><span>Create @revyntraai (or closest available), paste the bio above, add revyntra.co.in as website link.</span></div></div>
-<div class="check"><span class="num">3</span><div><b>LinkedIn Company Page</b><span>Create “Revyntra AI”, paste the headline above, add logo and website.</span></div></div>
-<div class="check"><span class="num">4</span><div><b>Payment gateway</b><span>Activate Razorpay with PAN, bank account &amp; business details (free to open; standard per-transaction fee only on sales). Then connect payment links to the pricing buttons above.</span></div></div>
-<div class="check"><span class="num">5</span><div><b>Ads</b><span>Run ads from the Facebook Page via Meta Ads Manager; target India, start small, scale winners.</span></div></div>
-</div>
-</div>
-</section>
-
-<section id="faq">
-<span class="eyebrow">FAQ</span><h2>Questions, answered.</h2>
-<details><summary>Who is Revyntra AI for?</summary><p>Indian small businesses, clinics, coaches, stores, agencies and service providers who receive enquiries online and want faster follow-up and clearer ad results.</p></details>
-<details><summary>How do I pay for a subscription?</summary><p>Choose a plan above and request your payment link. The Razorpay gateway is pending activation (PAN, bank account &amp; business details required); once live, payment will be collected through Razorpay using UPI, cards, netbanking or wallets — Revyntra never stores your card details.</p></details>
-<details><summary>Can I cancel anytime?</summary><p>Yes. Monthly plans can be cancelled before the next renewal. You keep access until the end of the paid period.</p></details>
-<details><summary>Do I need technical skills?</summary><p>No. Connect your channels once, and the dashboard is designed to be usable from your phone in plain language.</p></details>
-<details><summary>Is my customer data safe?</summary><p>Your leads and conversations stay in your workspace and are never sold. Access is limited to your account.</p></details>
-</section>
-
-<section><div class="final">
-<h2>Your next customer is<br>already enquiring.</h2>
-<p>Reply first, follow up automatically, and know exactly what your ads earn. Start with Revyntra AI today.</p>
-<a class="btn lime" href="#pricing">Choose your plan →</a>
+<section class="wrap" id="agents"><h2>Five agents. One job: get your money back.</h2>
+<p class="lead">Not another chatbot. Each agent owns one leak and reports the dollars it recovered.</p>
+<div class="grid">
+<div class="card"><div class="icon">⚡</div><h3>Speed-to-Lead</h3><p>A lead not replied to in 5 minutes goes cold. This agent replies instantly on WhatsApp/email, qualifies, and books the meeting.</p></div>
+<div class="card"><div class="icon">🛒</div><h3>Checkout Recovery</h3><p>Abandoned carts get a timed recovery sequence with the right offer — before the customer buys from your competitor.</p></div>
+<div class="card"><div class="icon">🧾</div><h3>Invoice Chaser</h3><p>Unpaid invoices are followed up politely and persistently until paid — no awkward calls from your team.</p></div>
+<div class="card"><div class="icon">📉</div><h3>Ad Leak Detector</h3><p>Finds ad spend that produces clicks but no revenue, and alerts you with the exact leak and amount.</p></div>
+<div class="card"><div class="icon">💚</div><h3>Save Agent</h3><p>Detects unhappy customers and refund risk early, and sends a save offer before they churn or charge back.</p></div>
+<div class="card"><div class="icon">📊</div><h3>Money Dashboard</h3><p>One number that matters — Money Recovered This Month — with proof of which agent recovered it.</p></div>
 </div></section>
-</main>
 
-<footer class="wrap"><span><b>Revyntra AI</b> · revyntra.co.in</span><span>Social pages to be created: LinkedIn · Instagram · Facebook (@revyntraai suggested)</span><span>© 2026 Revyntra AI. Made in India.</span></footer>
+<section class="wrap"><h2>How it works</h2><div class="grid">
+<div class="card"><h3>1. Free Leak Audit</h3><p>We estimate what slow leads, abandoned checkout, unpaid invoices and ad waste cost you every month. Takes 2 minutes below.</p></div>
+<div class="card"><h3>2. Connect your channels</h3><p>During onboarding we connect your website, WhatsApp, CRM, invoices and ad accounts — configured for your business.</p></div>
+<div class="card"><h3>3. Agents start recovering</h3><p>Agents act 24/7 within rules you approve. You watch recovered money grow in the dashboard.</p></div>
+<div class="card"><h3>4. Pay only if it pays</h3><p>Start with a 14-day pilot. Continue monthly only when recovered revenue is visible.</p></div>
+</div></section>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-<div class="sheet">
-<div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
-<div><h3 id="sheetTitle">Checkout</h3><p style="color:var(--muted);margin:4px 0" id="sheetSub"></p></div>
-<button class="smallbtn" id="closeSheet" aria-label="Close checkout">✕</button>
-</div>
-<div class="payrow"><span id="planName">Plan</span><b id="planPrice">₹0</b></div>
-<div class="payrow"><span>GST (18%, if applicable)</span><b id="gstPrice">₹0</b></div>
-<div class="payrow"><span><b>Total payable</b></span><b id="totalPrice">₹0</b></div>
-<div class="methods"><div class="method">UPI</div><div class="method">Cards</div><div class="method">Netbanking</div></div>
-<label for="buyerName">Your name</label><input type="text" id="buyerName" placeholder="Full name" autocomplete="name">
-<label for="buyerEmail">Email for invoice &amp; login</label><input type="email" id="buyerEmail" placeholder="you@example.com" autocomplete="email">
-<p style="color:var(--muted);line-height:1.6;font-size:14px">Payment gateway pending activation. Tap below to register your interest for this exact plan — your secure Razorpay payment link will be sent once the gateway is live. Do not pay anywhere else.</p>
-<button class="btn primary" id="requestLink" style="width:100%">Request secure payment link →</button>
-<button class="btn ghost" id="copyOrder" style="width:100%;margin-top:10px">Copy order details</button>
-</div>
-</div>
-<div class="toast" id="toast"></div>
+<section class="wrap" id="login"><h2>Login — demo workspace</h2>
+<p class="lead">This is a working product demo. Enter any name and work email to enter your demo workspace — no password is asked or stored here. Real client workspaces get secure login during onboarding.</p>
+<div class="dash" id="loginBox"><form id="loginForm"><div class="row">
+<div><label>Your name</label><input id="liName" required placeholder="e.g. Sarah Khan"/></div>
+<div><label>Work email</label><input id="liEmail" type="email" required placeholder="you@company.com"/></div>
+<div><label>Company</label><input id="liCompany" required placeholder="Company name"/></div></div>
+<button class="btn primary" type="submit">Enter demo dashboard →</button>
+<p class="micro">Demo data stays in your browser (local storage) and works offline. Nothing you type here is sent to a server.</p></form></div>
+<div class="dash hidden" id="appBox">
+<div class="flex"><div><b id="wsTitle">Workspace</b><div class="micro" id="wsSub"></div></div>
+<div class="flex"><span class="tag rec" id="netTag">● Online</span><button class="btn small" id="logoutBtn">Log out</button></div></div>
+<div class="notice" style="margin:14px 0">Demo workspace with sample leaks. In a live client workspace these rows come from your connected WhatsApp, website, CRM, invoices and ad accounts, and agents send recovery messages automatically within your approved rules.</div>
+<div class="kpis">
+<div class="kpi"><b id="kRecovered">$0</b><span>Money recovered (demo)</span></div>
+<div class="kpi"><b id="kRisk">$0</b><span>Money at risk</span></div>
+<div class="kpi"><b id="kOpen">0</b><span>Open leaks</span></div>
+<div class="kpi"><b id="kRoi">—</b><span>Recovered vs Growth plan $499</span></div></div>
+<div style="margin:18px 0"><div class="flex"><span class="micro">Recovered share of total tracked money</span><b id="kPct">0%</b></div><div class="bar"><i id="kBar" style="width:0%"></i></div></div>
+<div class="flex"><h3>Recovery pipeline</h3><div class="flex">
+<select id="fAgent" style="width:auto;margin:0"><option value="">All agents</option><option>Speed-to-Lead</option><option>Checkout Recovery</option><option>Invoice Chaser</option><option>Ad Leak Detector</option><option>Save Agent</option></select>
+<select id="fStatus" style="width:auto;margin:0"><option value="">All statuses</option><option value="open">Open</option><option value="recovered">Recovered</option><option value="lost">Lost</option></select>
+<button class="btn small" id="resetBtn">Reset demo data</button></div></div>
+<div style="overflow:auto"><table><thead><tr><th>Leak</th><th>Agent</th><th>Channel</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="leakRows"></tbody></table></div>
+<div id="draftBox" class="hidden" style="margin-top:16px"><h3>AI recovery draft</h3><textarea id="draftText" rows="5"></textarea>
+<div class="flex"><button class="btn small primary" id="copyDraft">Copy message</button><span class="micro">In live workspaces the agent sends this on the customer's channel after your rules approve it.</span></div></div>
+<h3 style="margin-top:24px">Add a leak (try your own numbers)</h3>
+<form id="addForm"><div class="row">
+<div><label>Customer / leak name</label><input id="aName" required placeholder="e.g. Unpaid invoice #1042"/></div>
+<div><label>Agent</label><select id="aAgent"><option>Speed-to-Lead</option><option>Checkout Recovery</option><option>Invoice Chaser</option><option>Ad Leak Detector</option><option>Save Agent</option></select></div>
+<div><label>Channel</label><select id="aChannel"><option>WhatsApp</option><option>Email</option><option>Website</option><option>CRM</option><option>Ads</option></select></div>
+<div><label>Amount at risk ($)</label><input id="aAmount" type="number" min="1" required placeholder="1200"/></div></div>
+<button class="btn gold" type="submit">+ Add leak to pipeline</button></form>
+<h3 style="margin-top:24px">Connected sources</h3><div class="grid" id="sources"></div>
+<p class="micro">Connection status above is illustrative in the demo. Live connections (WhatsApp Business, CRM, invoicing, ad accounts) are set up per client during onboarding.</p>
+</div></section>
 
+<section class="wrap" id="dashboard"><h2>See exactly where money leaks</h2>
+<p class="lead">Every leak is tracked from “at risk” to “recovered”, so ROI is never a guess. Log in above to use the full interactive dashboard.</p></section>
+
+<section class="wrap" id="audit"><h2>Free Revenue Leak Audit</h2>
+<p class="lead">Answer four numbers. We estimate your monthly leak with the assumptions shown — no inflated promises.</p>
+<div class="dash"><div class="row">
+<div><label>New leads / enquiries per month</label><input id="auLeads" type="number" value="300"/></div>
+<div><label>Average order / deal value ($)</label><input id="auValue" type="number" value="250"/></div>
+<div><label>Abandoned checkouts / month</label><input id="auCarts" type="number" value="120"/></div>
+<div><label>Unpaid invoices outstanding ($)</label><input id="auInvoices" type="number" value="8000"/></div>
+<div><label>Monthly ad spend ($)</label><input id="auAds" type="number" value="4000"/></div></div>
+<button class="btn primary" id="auBtn">Calculate my leak</button>
+<div id="auOut" style="margin-top:18px"></div>
+<p class="micro">Assumptions (shown so you can judge): 20% of leads are lost to slow first reply and 25% of those are recoverable; 15% of abandoned checkout value is recoverable; 30% of outstanding invoices collected faster with systematic follow-up; 10% of ad spend is waste that can be cut. Your audit call replaces these estimates with your real data.</p>
+<form id="auditForm" style="margin-top:10px"><div class="row">
+<div><label>Name</label><input id="afName" required/></div>
+<div><label>Work email</label><input id="afEmail" type="email" required/></div>
+<div><label>Company + website</label><input id="afCompany" required/></div></div>
+<button class="btn gold" type="submit">Request my free audit →</button>
+<p class="micro">Opens your email app addressed to hello@revyntra.co.in with your numbers filled in. We reply with your leak report and a 14-day pilot plan.</p></form>
+</div></section>
+
+<section class="wrap" id="pricing"><h2>Pricing — pay for recovered revenue, not software</h2>
+<p class="lead">Global plans in USD. Start with the free audit and a 14-day pilot. Subscription payment links are issued during onboarding while online checkout is being activated — no card is charged on this page.</p>
+<div class="flex"><span class="micro">Billing:</span><button class="btn small primary" id="billMonthly">Monthly</button><button class="btn small" id="billYearly">Yearly (2 months free)</button></div>
+<div class="grid">
+<div class="card"><h3>Starter</h3><div class="price">$<span data-m="199" data-y="1990">199</span><small data-per>/month</small></div>
+<p>For small businesses plugging the biggest leak first.</p><ul><li>1 channel (WhatsApp or email)</li><li>Speed-to-Lead + Checkout Recovery</li><li>Money Recovered dashboard</li><li>Email support</li></ul>
+<button class="btn planBtn" data-plan="Starter">Start with free audit</button></div>
+<div class="card pop"><span class="tag rec">MOST POPULAR</span><h3>Growth</h3><div class="price">$<span data-m="499" data-y="4990">499</span><small data-per>/month</small></div>
+<p>For growing businesses that leak in several places.</p><ul><li>WhatsApp + email + CRM</li><li>All 5 recovery agents</li><li>Invoice Chaser + Ad Leak Detector</li><li>ROI dashboard + weekly report</li><li>Priority support</li></ul>
+<button class="btn primary planBtn" data-plan="Growth">Start with free audit</button></div>
+<div class="card"><h3>Scale</h3><div class="price">$<span data-m="999" data-y="9990">999</span><small data-per>/month</small></div>
+<p>For multi-team / multi-country operations.</p><ul><li>All channels and locations</li><li>All agents + custom rules</li><li>Custom reports</li><li>Dedicated onboarding</li></ul>
+<button class="btn planBtn" data-plan="Scale">Talk to us</button></div>
+</div><p class="micro">Prices in USD, taxes may apply depending on your country. Cancel monthly plans anytime; pilot terms are confirmed in writing before you pay anything.</p></section>
+
+<section class="wrap" id="faq"><h2>Questions, answered honestly</h2><div class="grid">
+<div class="card"><h3>Is this live software or a demo?</h3><p>This page is a working product demo with sample data. Client workspaces are configured during onboarding: we connect your real channels, set agent rules with you, and then agents act on real leads, carts and invoices.</p></div>
+<div class="card"><h3>Do you guarantee recovered revenue?</h3><p>No honest company can. We show your estimated leak first, run a 14-day pilot, and you continue only if recovered money is visible in the dashboard.</p></div>
+<div class="card"><h3>What do you connect to?</h3><p>WhatsApp Business, your website/checkout, CRM, invoicing tools and ad accounts. Exact connectors depend on your stack and are confirmed in the audit.</p></div>
+<div class="card"><h3>How do I pay?</h3><p>After the audit and pilot agreement we issue a secure payment link for your plan. This demo page never asks for card details.</p></div>
+<div class="card"><h3>Who is behind Revyntra AI?</h3><p>Revyntra AI is founded by Anusha Rapetti (Founder &amp; Managing Director), Hyderabad, India — serving clients globally. Contact: hello@revyntra.co.in</p></div>
+<div class="card"><h3>What happens to my data?</h3><p>Demo data never leaves your browser. Client data is used only to run your recovery agents, is never sold, and can be exported or deleted on request.</p></div>
+</div></section>
+
+<footer><div class="wrap"><b style="color:var(--ink)">Revyntra AI</b> — Revenue Recovery OS · revyntra.co.in · hello@revyntra.co.in<br/>
+Demo workspace uses sample data. Live agent actions, channel connections and subscription payments are activated per client after onboarding and written agreement. Estimates in the audit calculator use the assumptions shown and are not a guarantee of results.<br/>
+© 2026 Revyntra AI. All rights reserved.</div></footer>
 <script>
-var views={
-overview:{kpis:[["Revenue (30d)","₹1,84,500","+32%"],["New leads","642","+18%"],["Conversion","8.4%","+1.2 pts"]],bars:[35,48,42,60,55,72,68,85,78,95],rows:[["Hot leads waiting","12"],["Follow-ups sent today","148"],["Best campaign","Instagram · ₹212 / lead"]]},
-leads:{kpis:[["Total leads","642","+18%"],["Hot leads","86","Act today"],["Avg. reply time","42 sec","AI powered"]],bars:[50,62,45,70,66,80,74,88,82,92],rows:[["Priya S. · Instagram","Hot · ₹4,999"],["Rahul M. · WhatsApp","Warm · follow-up 6 PM"],["Clinic enquiry · Google","New · scored 91/100"]]},
-campaigns:{kpis:[["Ad spend","₹18,400","30 days"],["Cost / lead","₹286","-14%"],["ROAS","10.0×","Revenue ÷ spend"]],bars:[30,44,58,40,66,52,78,70,90,84],rows:[["Instagram Reels ad","₹212 / lead · Scale"],["Facebook lead ad","₹341 / lead · Watch"],["Google search","₹428 / lead · Pause?"]]},
-payments:{kpis:[["Collected","₹1,84,500","UPI + cards"],["Active subscribers","73","+9 this week"],["Pending renewals","11","Reminders sent"]],bars:[42,55,48,64,72,60,82,76,90,96],rows:[["Growth plan · UPI","₹2,949 paid"],["Starter plan · Card","₹1,179 paid"],["Scale renewal","Due tomorrow"]]}
-};
-function renderDash(key){
- var v=views[key],h='<div class="kpis">';
- v.kpis.forEach(function(k){h+='<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>'});
- h+='</div><div class="chart"><b>Last 10 days</b><div class="bars">';
- v.bars.forEach(function(b){h+='<div class="bar" style="height:'+b+'%"></div>'});
- h+='</div></div><div class="rows">';
- v.rows.forEach(function(r){h+='<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'});
- document.getElementById('dashBody').innerHTML=h+'</div>';
-}
-renderDash('overview');
-document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
- document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
- t.classList.add('active');renderDash(t.getAttribute('data-view'));
-})});
-
-var plans=[
-{name:"Starter",monthly:999,tag:"For solo founders getting started",features:["1 user · 500 leads/month","AI WhatsApp & email follow-up","Lead inbox + hot-lead alerts","Payment links & invoices","Email support"]},
-{name:"Growth",monthly:2499,pop:true,tag:"For businesses running ads",features:["5 users · 2,500 leads/month","Everything in Starter","Ad & content studio","Campaign ROI analytics","Instagram + Facebook + LinkedIn tools","Priority support"]},
-{name:"Scale",monthly:4999,tag:"For teams & agencies",features:["Unlimited users · 10,000 leads/month","Everything in Growth","Multi-brand workspaces","Advanced automations & API","Dedicated success manager"]}
-];
-var yearly=false,selected=null;
-function inr(n){return '₹'+n.toLocaleString('en-IN')}
-function renderPlans(){
- var h='';
- plans.forEach(function(p,i){
-  var price=yearly?Math.round(p.monthly*12*0.8):p.monthly;
-  h+='<article class="card'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="popTag">MOST POPULAR</span>':'')
-   +'<h3>'+p.name+'</h3><p>'+p.tag+'</p><div class="price">'+inr(price)+' <small>/ '+(yearly?'year':'month')+'</small></div>'
-   +'<p>'+(yearly?'Billed yearly · 2+ months free':'Billed monthly · cancel anytime')+'</p><ul>'
-   +p.features.map(function(f){return '<li>'+f+'</li>'}).join('')
-   +'</ul><button class="btn '+(p.pop?'primary':'ghost')+'" data-plan="'+i+'">Subscribe to '+p.name+'</button></article>';
- });
- document.getElementById('plans').innerHTML=h;
- document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){openCheckout(+b.getAttribute('data-plan'))})});
-}
-renderPlans();
-var mBtn=document.getElementById('monthlyBtn'),yBtn=document.getElementById('yearlyBtn');
-mBtn.onclick=function(){yearly=false;mBtn.classList.add('active');yBtn.classList.remove('active');renderPlans()};
-yBtn.onclick=function(){yearly=true;yBtn.classList.add('active');mBtn.classList.remove('active');renderPlans()};
-
-var overlay=document.getElementById('overlay');
-function openCheckout(i){
- selected=plans[i];
- var price=yearly?Math.round(selected.monthly*12*0.8):selected.monthly;
- selected._price=price;selected._period=yearly?'yearly':'monthly';
- var gst=Math.round(price*0.18);
- document.getElementById('sheetTitle').textContent='Subscribe to '+selected.name;
- document.getElementById('sheetSub').textContent='Revyntra AI · '+(yearly?'Yearly':'Monthly')+' plan · payment gateway pending activation';
- document.getElementById('planName').textContent=selected.name+' plan ('+selected._period+')';
- document.getElementById('planPrice').textContent=inr(price);
- document.getElementById('gstPrice').textContent=inr(gst);
- document.getElementById('totalPrice').textContent=inr(price+gst);
- overlay.classList.add('open');
-}
-document.getElementById('closeSheet').onclick=function(){overlay.classList.remove('open')};
-overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.classList.remove('open')});
-function orderText(){
- var name=document.getElementById('buyerName').value||'(name)';
- var email=document.getElementById('buyerEmail').value||'(email)';
- var total=selected._price+Math.round(selected._price*0.18);
- return 'Hi Revyntra AI, I want to subscribe.\nPlan: '+selected.name+' ('+selected._period+')\nTotal incl. GST: '+inr(total)+'\nName: '+name+'\nEmail: '+email+'\nPlease send my secure Razorpay payment link.';
-}
-document.getElementById('requestLink').onclick=function(){
- var email=document.getElementById('buyerEmail').value;
- if(!document.getElementById('buyerName').value||email.indexOf('@')<0){toast('Please add your name and a valid email first.');return}
- var a=document.createElement('a');a.href='mailto:hello@revyntra.co.in?subject='+encodeURIComponent('Revyntra AI subscription — '+selected.name+' plan')+'&body='+encodeURIComponent(orderText());document.body.appendChild(a);a.click();a.remove();
- toast('Opening your email app to request the payment link.');
-};
-document.getElementById('copyOrder').onclick=function(){copyText(orderText(),'Order details copied — paste them anywhere to request your link.')};
-
-function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3200)}
-function copyText(text,msg){
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){toast(text)})}
- else toast(text);
-}
-document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
- copyText(document.getElementById(b.getAttribute('data-copy')).textContent.trim(),'Copied — ready to paste.');
-})});
-
-function roi(){
- var leads=+document.getElementById('leads').value,ticket=+document.getElementById('ticket').value,conv=+document.getElementById('conv').value;
- document.getElementById('leadVal').textContent=leads.toLocaleString('en-IN');
- document.getElementById('ticketVal').textContent=ticket.toLocaleString('en-IN');
- document.getElementById('convVal').textContent=conv+'%';
- var extra=Math.round(leads*(conv/100)*0.4*ticket);
- document.getElementById('roiOut').textContent=inr(extra)+' / month';
- document.getElementById('roiNote').textContent='That is about '+inr(extra*12)+' a year — versus '+inr(2499)+' / month for the Growth plan.';
-}
-['leads','ticket','conv'].forEach(function(id){document.getElementById(id).addEventListener('input',roi)});
-roi();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id), fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const seed=[
+{name:'Lead: pricing enquiry, no reply 2h',agent:'Speed-to-Lead',channel:'WhatsApp',amount:850,status:'open'},
+{name:'Abandoned checkout #4821',agent:'Checkout Recovery',channel:'Website',amount:1240,status:'open'},
+{name:'Invoice #1042 — 21 days overdue',agent:'Invoice Chaser',channel:'Email',amount:3600,status:'open'},
+{name:'Ad set: broad audience, 0 sales',agent:'Ad Leak Detector',channel:'Ads',amount:920,status:'open'},
+{name:'Customer refund risk — delivery delay',agent:'Save Agent',channel:'WhatsApp',amount:640,status:'open'},
+{name:'Lead replied in 40 seconds, meeting booked',agent:'Speed-to-Lead',channel:'WhatsApp',amount:2100,status:'recovered'},
+{name:'Cart recovered with reminder + offer',agent:'Checkout Recovery',channel:'Email',amount:1780,status:'recovered'},
+{name:'Invoice #987 paid after follow-ups',agent:'Invoice Chaser',channel:'Email',amount:4200,status:'recovered'},
+{name:'Wasted ad spend paused',agent:'Ad Leak Detector',channel:'Ads',amount:1350,status:'recovered'},
+{name:'Unhappy customer saved with credit',agent:'Save Agent',channel:'WhatsApp',amount:990,status:'recovered'},
+{name:'Old lead — chose competitor',agent:'Speed-to-Lead',channel:'Email',amount:700,status:'lost'}];
+let leaks=JSON.parse(localStorage.getItem('revyntraLeaks')||'null')||seed.slice();
+let user=JSON.parse(localStorage.getItem('revyntraUser')||'null');
+const save=()=>localStorage.setItem('revyntraLeaks',JSON.stringify(leaks));
+function totals(){const rec=leaks.filter(l=>l.status==='recovered').reduce((s,l)=>s+l.amount,0),
+risk=leaks.filter(l=>l.status==='open').reduce((s,l)=>s+l.amount,0);
+$('heroRecovered').textContent=fmt(rec);$('heroRisk').textContent=fmt(risk);
+$('kRecovered').textContent=fmt(rec);$('kRisk').textContent=fmt(risk);
+$('kOpen').textContent=leaks.filter(l=>l.status==='open').length;
+$('kRoi').textContent=(rec/499).toFixed(1)+'×';
+const pct=rec+risk?Math.round(rec/(rec+risk)*100):0;$('kPct').textContent=pct+'%';$('kBar').style.width=pct+'%';}
+function render(){totals();const fa=$('fAgent').value,fs=$('fStatus').value;
+$('leakRows').innerHTML=leaks.map((l,i)=>({l,i})).filter(({l})=>(!fa||l.agent===fa)&&(!fs||l.status===fs))
+.map(({l,i})=>`<tr><td><b>${l.name}</b></td><td>${l.agent}</td><td>${l.channel}</td><td>${fmt(l.amount)}</td>
+<td><span class="tag ${l.status==='recovered'?'rec':l.status==='lost'?'lost':'risk'}">${l.status.toUpperCase()}</span></td>
+<td>${l.status==='open'?`<button class="btn small primary" onclick="runRecovery(${i})">Run AI Recovery</button>
+<button class="btn small" onclick="setStatus(${i},'recovered')">Recovered ✓</button>
+<button class="btn small" onclick="setStatus(${i},'lost')">Lost</button>`:'—'}</td></tr>`).join('')
+||'<tr><td colspan="6" class="micro">No leaks match this filter.</td></tr>';}
+window.setStatus=(i,s)=>{leaks[i].status=s;save();render();};
+const drafts={'Speed-to-Lead':n=>`Hi, thanks for your enquiry! I can help you right away. Would a quick 10-minute call today work to go through pricing and next steps?`,
+'Checkout Recovery':n=>`Hi, you left something in your cart. I have kept it reserved for you — complete your order here and use this code for a small thank-you discount. Need help choosing? Just reply.`,
+'Invoice Chaser':n=>`Hello, a gentle reminder that invoice payment is now due. You can pay securely using the link in this message. If you have already paid, please ignore this — and thank you!`,
+'Ad Leak Detector':n=>`Alert: this ad set spent budget with zero sales in the last 7 days. Recommended action: pause it and move budget to your best-performing campaign. Estimated saving shown in dashboard.`,
+'Save Agent':n=>`I am really sorry about the delay — that is not the experience we want for you. I have added a credit to your account and personally flagged your order for priority handling. Can I make this right?`};
+window.runRecovery=i=>{const l=leaks[i];$('draftBox').classList.remove('hidden');
+$('draftText').value=drafts[l.agent](l.name)+`\n\n— Sent by Revyntra AI ${l.agent} agent (demo draft for: ${l.name}, ${fmt(l.amount)} at risk)`;
+$('draftBox').scrollIntoView({behavior:'smooth',block:'center'});};
+$('copyDraft').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('draftText').value);$('copyDraft').textContent='Copied ✓';setTimeout(()=>$('copyDraft').textContent='Copy message',1500);};
+$('fAgent').onchange=render;$('fStatus').onchange=render;
+$('resetBtn').onclick=()=>{leaks=seed.slice();save();render();};
+$('addForm').onsubmit=e=>{e.preventDefault();leaks.unshift({name:$('aName').value,agent:$('aAgent').value,channel:$('aChannel').value,amount:+$('aAmount').value,status:'open'});save();render();e.target.reset();};
+const srcs=['WhatsApp Business','Website / Checkout','CRM','Invoicing','Meta / Google Ads','Email'];
+$('sources').innerHTML=srcs.map(s=>`<div class="card"><h3>${s}</h3><p>Connected during client onboarding.</p><span class="tag risk">DEMO — NOT CONNECTED</span></div>`).join('');
+function showApp(){if(!user)return;$('loginBox').classList.add('hidden');$('appBox').classList.remove('hidden');
+$('wsTitle').textContent=user.company+' — Demo Workspace';$('wsSub').textContent='Signed in as '+user.name+' ('+user.email+') · sample data';render();}
+$('loginForm').onsubmit=e=>{e.preventDefault();user={name:$('liName').value,email:$('liEmail').value,company:$('liCompany').value};
+localStorage.setItem('revyntraUser',JSON.stringify(user));showApp();$('appBox').scrollIntoView({behavior:'smooth'});};
+$('logoutBtn').onclick=()=>{user=null;localStorage.removeItem('revyntraUser');$('appBox').classList.add('hidden');$('loginBox').classList.remove('hidden');};
+const net=()=>$('netTag').textContent=navigator.onLine?'● Online':'● Offline — demo works locally';
+addEventListener('online',net);addEventListener('offline',net);net();
+let auditText='';
+$('auBtn').onclick=()=>{const leads=+$('auLeads').value||0,val=+$('auValue').value||0,carts=+$('auCarts').value||0,inv=+$('auInvoices').value||0,ads=+$('auAds').value||0;
+const a=leads*.20*.25*val,b=carts*.15*val,c=inv*.30,d=ads*.10,total=a+b+c+d;
+auditText=`Estimated monthly leak: ${fmt(total)} (slow leads ${fmt(a)}, abandoned checkout ${fmt(b)}, unpaid invoices ${fmt(c)}, ad waste ${fmt(d)}). Inputs: ${leads} leads/mo, ${fmt(val)} avg value, ${carts} abandoned checkouts, ${fmt(inv)} unpaid invoices, ${fmt(ads)} ad spend.`;
+$('auOut').innerHTML=`<div class="kpis"><div class="kpi"><b>${fmt(total)}</b><span>Estimated leak / month</span></div>
+<div class="kpi"><b>${fmt(total*12)}</b><span>Estimated leak / year</span></div>
+<div class="kpi"><b>${fmt(a)}</b><span>Slow lead replies</span></div>
+<div class="kpi"><b>${fmt(b+c+d)}</b><span>Checkout + invoices + ads</span></div></div>
+<p class="micro">Even recovering a fraction of this covers the Growth plan many times over — the free audit verifies it with your real data before you pay anything.</p>`;};
+$('auditForm').onsubmit=e=>{e.preventDefault();if(!auditText)$('auBtn').click();
+const body=`Hi Revyntra AI team,\n\nI want my free Revenue Leak Audit.\nName: ${$('afName').value}\nCompany: ${$('afCompany').value}\n${auditText}\n\nPlease send my leak report and 14-day pilot plan.`;
+location.href='mailto:hello@revyntra.co.in?subject='+encodeURIComponent('Free Revenue Leak Audit — '+$('afCompany').value)+'&body='+encodeURIComponent(body);};
+document.querySelectorAll('.planBtn').forEach(b=>b.onclick=()=>{document.querySelector('#audit').scrollIntoView({behavior:'smooth'});});
+const setBill=y=>{document.querySelectorAll('[data-m]').forEach(s=>s.textContent=y?s.dataset.y:s.dataset.m);
+document.querySelectorAll('[data-per]').forEach(s=>s.textContent=y?'/year':'/month');
+$('billMonthly').classList.toggle('primary',!y);$('billYearly').classList.toggle('primary',y);};
+$('billMonthly').onclick=()=>setBill(false);$('billYearly').onclick=()=>setBill(true);
+totals();showApp();
+</script></body></html>
